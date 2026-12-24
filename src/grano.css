@@ -1,0 +1,32 @@
+/* ============================================================
+   GRANO — las máscaras de puntitos como variables.
+
+   Es siempre el mismo puntito: --e-g12 a --e-g80 son la misma
+   trama con más cobertura, así que al pasar de una a otra los
+   puntos crecen en su lugar en vez de moverse.
+
+   Son máscaras, no imágenes: el color lo pone el background del
+   elemento, así que el mismo grano sirve para cualquier color.
+   ============================================================ */
+:root {
+  --e-g12:          url('assets/img/grano/grano-12.webp');
+  --e-g30:          url('assets/img/grano/grano-30.webp');
+  --e-g55:          url('assets/img/grano/grano-55.webp');
+  --e-g80:          url('assets/img/grano/grano-80.webp');
+  --e-fundido-bajo: url('assets/img/grano/grano-fundido-160.webp');
+  --e-fundido-alto: url('assets/img/grano/grano-fundido-320.webp');
+  --e-asterisco:    url('assets/img/grano/asterisco.webp');
+
+  /* no cambiar: define el tamaño del puntito, que tiene que leerse
+     igual en el banner, en los cortes y en los botones */
+  --e-grano-lado: 192px;
+
+  /* paleta del cielo, la misma del banner */
+  --e-papel: #f5f4f0;
+  --e-cielo-1: #5a86cc;
+  --e-cielo-2: #7fa2da;
+  --e-cielo-3: #a9c1e8;
+  --e-celeste-grano: #9dbeef;
+  --e-azul-hondo: #3a62a8;
+  --e-tinta: #22345c;
+}

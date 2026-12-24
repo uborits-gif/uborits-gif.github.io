@@ -1,0 +1,75 @@
+/* ============================================================
+   ESTILO — el grano del banner, aplicado con cuentagotas.
+
+   Son tres toques, no un rediseño:
+     1. el bloque azul de "yo" lleva la trama de puntitos del cielo
+     2. el pie junta puntitos abajo, como la bajada del logo
+     3. en los dos el grano "vibra" entre 3 posiciones, igual que
+        las letras del banner, así se lee dibujado y no impreso
+
+   Las fotos y los videos de los proyectos no se tocan: son el
+   contenido. Los banderines de premios tampoco.
+   ============================================================ */
+
+:root {
+  /* tiempos y curvas compartidos, para que todo el sitio se mueva igual */
+  --e-corto:  .24s;   /* respuesta al mouse */
+  --e-medio:  .55s;   /* entradas y saltos */
+  --e-vibra:  .5s;    /* ciclo del grano: 3 dibujos */
+  --e-suave:  cubic-bezier(.22, .8, .3, 1);
+  --e-rebote: cubic-bezier(.34, 1.5, .5, 1);
+}
+
+/* ---------- 1. superficie granulada ---------- */
+/* el ::before va detrás del contenido (z-index -1) y toma el radio
+   del padre, así sirve en cualquier caja sin recortar nada */
+.e-grano { position: relative; isolation: isolate; }
+
+.e-grano::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--c, var(--e-celeste-grano));
+  -webkit-mask: var(--g, var(--e-g12)) 0 0 / var(--e-grano-lado);
+          mask: var(--g, var(--e-g12)) 0 0 / var(--e-grano-lado);
+}
+
+/* ---------- 2. el grano se junta abajo ---------- */
+.e-pie { position: relative; isolation: isolate; }
+
+.e-pie::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: min(100%, 80px);
+  z-index: -1;
+  pointer-events: none;
+  background: var(--c, var(--e-celeste-grano));
+  -webkit-mask: var(--e-fundido-bajo) 0 100% / 384px 80px repeat-x;
+          mask: var(--e-fundido-bajo) 0 100% / 384px 80px repeat-x;
+}
+
+/* ---------- 3. la vibración ---------- */
+/* step-end, sin interpolar: son 3 dibujos, no un movimiento */
+.e-vibra::before { animation: e-vibra var(--e-vibra) step-end infinite; }
+
+@keyframes e-vibra {
+  0%  { -webkit-mask-position: 0 0;         mask-position: 0 0; }
+  33% { -webkit-mask-position: 71px 43px;   mask-position: 71px 43px; }
+  66% { -webkit-mask-position: 127px 97px;  mask-position: 127px 97px; }
+}
+
+.e-pie.e-vibra::before { animation-name: e-vibra-pie; }
+
+@keyframes e-vibra-pie {
+  0%  { -webkit-mask-position: 0 100%;      mask-position: 0 100%; }
+  33% { -webkit-mask-position: 131px 100%;  mask-position: 131px 100%; }
+  66% { -webkit-mask-position: 257px 100%;  mask-position: 257px 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e-vibra::before { animation: none; }
+}
