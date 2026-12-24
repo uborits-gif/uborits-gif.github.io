@@ -36,6 +36,13 @@
 }
 
 /* ---------- nubes ---------- */
+/* El arte del banner esta hecho para una franja de 2412x291 (8,29:1).
+   En el sitio el banner es mucho mas alto en proporcion (~4,8:1), y como
+   las nubes estaban medidas en cqh (% del ALTO) se agrandaban al subir el
+   alto: 6 de las 9 se salian por abajo.
+   Medidas en cqw (% del ANCHO) mantienen la proporcion del dibujo pase lo
+   que pase con el alto, y el alto extra queda como lo que tiene que ser:
+   mas cielo. Los valores son los originales x 291/2412. */
 /* el elemento lleva el parallax y el ::before la deriva lateral,
    así las dos animaciones no se pisan el transform */
 .uri-banner__nube {
@@ -43,7 +50,7 @@
   left: var(--x);
   top: var(--y);
   z-index: 1;
-  height: calc(var(--h) * 1cqh);
+  height: calc(var(--h) * var(--escala-nube, 1cqw));
   aspect-ratio: var(--ar);
   transform: translate(-50%, var(--parallax, 0px));
   pointer-events: none;
@@ -60,19 +67,19 @@
 }
 
 @keyframes uri-deriva {
-  from { transform: translateX(calc(var(--d) * -1cqh)); }
-  to   { transform: translateX(calc(var(--d) *  1cqh)); }
+  from { transform: translateX(calc(var(--d) * -1 * var(--escala-nube, 1cqw))); }
+  to   { transform: translateX(calc(var(--d) * var(--escala-nube, 1cqw))); }
 }
 
-.uri-banner__nube--1 { --x: 5.65%;  --y: -3.56%; --h: 32.13; --ar: 2.3155; --d: 6;  --t: 17s; --r: -3.7s;  background-image: url('../img/banner/nube-1.webp'); }
-.uri-banner__nube--2 { --x: 13.72%; --y: 56.88%; --h: 36.77; --ar: 2.6168; --d: 10; --t: 23s; --r: -7.4s;  background-image: url('../img/banner/nube-2.webp'); }
-.uri-banner__nube--3 { --x: 27.25%; --y: 14.22%; --h: 16.15; --ar: 2.2979; --d: 5;  --t: 15s; --r: -11.1s; background-image: url('../img/banner/nube-3.webp'); }
-.uri-banner__nube--4 { --x: 31.42%; --y: 77.88%; --h: 39.52; --ar: 3.4174; --d: 8;  --t: 20s; --r: -1.8s;  background-image: url('../img/banner/nube-4.webp'); }
-.uri-banner__nube--5 { --x: 67.63%; --y: 69.50%; --h: 36.77; --ar: 3.4019; --d: 9;  --t: 24s; --r: -5.5s;  background-image: url('../img/banner/nube-5.webp'); }
-.uri-banner__nube--6 { --x: 64.65%; --y: 9.02%;  --h: 17.35; --ar: 2.6535; --d: 5;  --t: 16s; --r: -9.2s;  background-image: url('../img/banner/nube-6.webp'); }
-.uri-banner__nube--7 { --x: 81.38%; --y: 39.05%; --h: 52.58; --ar: 2.6176; --d: 11; --t: 27s; --r: -12.9s; background-image: url('../img/banner/nube-7.webp'); }
-.uri-banner__nube--8 { --x: 93.05%; --y: 10.54%; --h: 20.45; --ar: 3.4286; --d: 6;  --t: 19s; --r: -3.6s;  background-image: url('../img/banner/nube-8.webp'); }
-.uri-banner__nube--9 { --x: 98.18%; --y: 78.44%; --h: 32.47; --ar: 2.2910; --d: 9;  --t: 22s; --r: -7.3s;  background-image: url('../img/banner/nube-9.webp'); }
+.uri-banner__nube--1 { --x: 5.65%;  --y: -3.56%; --h: 3.876; --ar: 2.3155; --d: 0.72;  --t: 17s; --r: -3.7s;  background-image: url('../img/banner/nube-1.webp'); }
+.uri-banner__nube--2 { --x: 13.72%; --y: 56.88%; --h: 4.436; --ar: 2.6168; --d: 1.21; --t: 23s; --r: -7.4s;  background-image: url('../img/banner/nube-2.webp'); }
+.uri-banner__nube--3 { --x: 27.25%; --y: 14.22%; --h: 1.948; --ar: 2.2979; --d: 0.60;  --t: 15s; --r: -11.1s; background-image: url('../img/banner/nube-3.webp'); }
+.uri-banner__nube--4 { --x: 31.42%; --y: 77.88%; --h: 4.768; --ar: 3.4174; --d: 0.97;  --t: 20s; --r: -1.8s;  background-image: url('../img/banner/nube-4.webp'); }
+.uri-banner__nube--5 { --x: 67.63%; --y: 69.50%; --h: 4.436; --ar: 3.4019; --d: 1.09;  --t: 24s; --r: -5.5s;  background-image: url('../img/banner/nube-5.webp'); }
+.uri-banner__nube--6 { --x: 64.65%; --y: 9.02%;  --h: 2.093; --ar: 2.6535; --d: 0.60;  --t: 16s; --r: -9.2s;  background-image: url('../img/banner/nube-6.webp'); }
+.uri-banner__nube--7 { --x: 81.38%; --y: 39.05%; --h: 6.344; --ar: 2.6176; --d: 1.33; --t: 27s; --r: -12.9s; background-image: url('../img/banner/nube-7.webp'); }
+.uri-banner__nube--8 { --x: 93.05%; --y: 10.54%; --h: 2.467; --ar: 3.4286; --d: 0.72;  --t: 19s; --r: -3.6s;  background-image: url('../img/banner/nube-8.webp'); }
+.uri-banner__nube--9 { --x: 98.18%; --y: 78.44%; --h: 3.917; --ar: 2.2910; --d: 1.09;  --t: 22s; --r: -7.3s;  background-image: url('../img/banner/nube-9.webp'); }
 
 /* ---------- logo ---------- */
 .uri-banner__logo {
@@ -122,21 +129,43 @@
   50%      { transform: translateY(-1.6cqh); }
 }
 
-/* ---------- pantallas angostas: menos nubes para que el logo respire ---------- */
+/* ---------- la escala de las nubes segun la forma del banner ----------
+   El dibujo esta hecho para una franja 8,29:1. En el sitio el banner va
+   de ~5:1 en desktop a ~1,6:1 en un telefono, asi que una sola regla no
+   alcanza:
+
+   · Ancho: medir contra el ANCHO (cqw) mantiene la proporcion del dibujo
+     y el alto de mas queda como cielo.
+   · Angosto: ahi el ancho es chico y el banner es casi cuadrado, asi que
+     contra el ancho las nubes quedan microscopicas. Se mide contra el
+     ALTO (cqh), que es la dimension que sobra.
+
+   Los --h de cada nube no cambian nunca; lo unico que cambia es contra
+   que se multiplican. */
+
 @media (max-width: 1000px) {
+  /* se van las chicas del fondo: a este ancho solo ensucian */
   .uri-banner__nube--3,
-  .uri-banner__nube--4,
-  .uri-banner__nube--5,
-  .uri-banner__nube--6 { display: none; }
+  .uri-banner__nube--6,
+  .uri-banner__nube--8 { display: none; }
 }
 
 @media (max-width: 620px) {
-  .uri-banner        { border-radius: 24px; }
+  .uri-banner { --escala-nube: 4.7cqh; border-radius: 24px; }
+
+  /* El logo es blanco y las nubes tambien: una nube detras de una letra
+     se la come. En una franja ancha nunca se tocan, pero en un telefono
+     el logo ocupa medio banner, asi que aca las nubes van corridas a los
+     bordes, despejando la caja del logo (centro, 48% x 46% del banner). */
+  .uri-banner__logo { height: 46cqh; }
+
+  .uri-banner__nube--5,
   .uri-banner__nube--9 { display: none; }
-  .uri-banner__nube--1 { --x: 6%; }
-  .uri-banner__nube--2 { --x: 2%; }
-  .uri-banner__nube--7 { --x: 101%; }
-  .uri-banner__nube--8 { --x: 97%; }
+
+  .uri-banner__nube--1 { --x: 14%;  --y: 2%;  }   /* arriba izquierda */
+  .uri-banner__nube--2 { --x: 24%;  --y: 80%; }   /* abajo izquierda */
+  .uri-banner__nube--4 { --x: 80%;  --y: 78%; display: block; }
+  .uri-banner__nube--7 { --x: 100%; --y: 50%; }   /* asoma por la derecha */
 }
 
 @media (prefers-reduced-motion: reduce) {

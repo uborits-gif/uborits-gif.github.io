@@ -1,75 +1,61 @@
 /* ============================================================
-   ESTILO — el grano del banner, aplicado con cuentagotas.
+   ESTILO — la identidad granulada, fuera del banner.
 
-   Son tres toques, no un rediseño:
-     1. el bloque azul de "yo" lleva la trama de puntitos del cielo
-     2. el pie junta puntitos abajo, como la bajada del logo
-     3. en los dos el grano "vibra" entre 3 posiciones, igual que
-        las letras del banner, así se lee dibujado y no impreso
+   Esta hoja carga DESPUÉS de site.css: es la capa de identidad y
+   tiene que poder pisar los fondos de base.
 
-   Las fotos y los videos de los proyectos no se tocan: son el
-   contenido. Los banderines de premios tampoco.
+   Regla de oro de rendimiento, aprendida midiendo: un grano puesto
+   como background-image que se repite es gratis; el mismo grano
+   puesto como mask sobre un bloque de 2 millones de píxeles costaba
+   1,75 ms por layout y encima no se veía. Por eso acá el grano de
+   las áreas grandes son texturas ya teñidas, y lo único que se
+   anima es el pie, que mide 0,1 Mpx.
    ============================================================ */
 
-:root {
-  /* tiempos y curvas compartidos, para que todo el sitio se mueva igual */
-  --e-corto:  .24s;   /* respuesta al mouse */
-  --e-medio:  .55s;   /* entradas y saltos */
-  --e-vibra:  .5s;    /* ciclo del grano: 3 dibujos */
-  --e-suave:  cubic-bezier(.22, .8, .3, 1);
-  --e-rebote: cubic-bezier(.34, 1.5, .5, 1);
+/* ---------- 1. el papel ---------- */
+/* puntitos celestes sobre el fondo crema: muy suaves, pero hacen que
+   el blanco deje de ser un blanco de navegador y sea el papel de uri */
+body {
+  background: var(--e-grano-papel) 0 0 / var(--e-grano-lado) var(--e-papel);
 }
 
-/* ---------- 1. superficie granulada ---------- */
-/* el ::before va detrás del contenido (z-index -1) y toma el radio
-   del padre, así sirve en cualquier caja sin recortar nada */
-.e-grano { position: relative; isolation: isolate; }
-
-.e-grano::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  background: var(--c, var(--e-celeste-grano));
-  -webkit-mask: var(--g, var(--e-g12)) 0 0 / var(--e-grano-lado);
-          mask: var(--g, var(--e-g12)) 0 0 / var(--e-grano-lado);
+/* ---------- 2. el bloque azul de "yo" ---------- */
+/* mismo cielo que el banner: el grano va en blanco y encima del
+   degradé, como primera capa de background. Sin caja extra. */
+.yo-page {
+  background:
+    var(--e-grano-blanco) 0 0 / var(--e-grano-lado),
+    linear-gradient(180deg, #6f9bda 0%, #5d88cf 34%, #4f78c1 68%, #4470b6 100%);
 }
 
-/* ---------- 2. el grano se junta abajo ---------- */
-.e-pie { position: relative; isolation: isolate; }
+/* ---------- 3. el pie ---------- */
+/* los puntos se juntan hacia abajo y se deshacen hacia arriba, igual
+   que la bajada del logo. Es lo último de la página: el grano la
+   cierra en vez de cortarla con un borde. */
+.uri-footer {
+  position: relative;
+  isolation: isolate;
+}
 
-.e-pie::before {
+.uri-footer::before {
   content: '';
   position: absolute;
   inset: auto 0 0;
-  height: min(100%, 80px);
+  height: 88px;
   z-index: -1;
   pointer-events: none;
-  background: var(--c, var(--e-celeste-grano));
-  -webkit-mask: var(--e-fundido-bajo) 0 100% / 384px 80px repeat-x;
-          mask: var(--e-fundido-bajo) 0 100% / 384px 80px repeat-x;
+  background: var(--e-grano-pie) 0 100% / 384px 88px repeat-x;
+  /* el pie es chico (0,1 Mpx), así que acá la vibración sí sale gratis */
+  animation: e-vibra-pie .5s step-end infinite;
 }
 
-/* ---------- 3. la vibración ---------- */
-/* step-end, sin interpolar: son 3 dibujos, no un movimiento */
-.e-vibra::before { animation: e-vibra var(--e-vibra) step-end infinite; }
-
-@keyframes e-vibra {
-  0%  { -webkit-mask-position: 0 0;         mask-position: 0 0; }
-  33% { -webkit-mask-position: 71px 43px;   mask-position: 71px 43px; }
-  66% { -webkit-mask-position: 127px 97px;  mask-position: 127px 97px; }
-}
-
-.e-pie.e-vibra::before { animation-name: e-vibra-pie; }
-
+/* tres dibujos, sin interpolar: así se lee hecho a mano y no impreso */
 @keyframes e-vibra-pie {
-  0%  { -webkit-mask-position: 0 100%;      mask-position: 0 100%; }
-  33% { -webkit-mask-position: 131px 100%;  mask-position: 131px 100%; }
-  66% { -webkit-mask-position: 257px 100%;  mask-position: 257px 100%; }
+  0%   { background-position: 0 100%; }
+  33%  { background-position: 131px 100%; }
+  66%  { background-position: 257px 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .e-vibra::before { animation: none; }
+  .uri-footer::before { animation: none; }
 }

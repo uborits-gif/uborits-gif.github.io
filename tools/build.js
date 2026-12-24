@@ -29,11 +29,11 @@ const subirUnNivel = (css) => css.replace(/url\((['"]?)assets\//g, "url($1../");
 
 /* --- 2. CSS ------------------------------------------------ */
 const hojas = {
-  "grano.css":  "grano.css",     // máscaras y paleta: va primero
+  "grano.css":  "grano.css",     // variables y paleta: va primero
   "banner.css": "banner.css",
-  "estilo.css": "estilo.css",    // superficies y movimiento
   "site.css":   "landing.css",
   "topbar.css": "topbar.css",
+  "estilo.css": "estilo.css",    // capa de identidad: va ultima, pisa los fondos
 };
 for (const [destino, origen] of Object.entries(hojas)) {
   fs.writeFileSync(path.join(ROOT, "assets/css", destino),
@@ -80,9 +80,9 @@ const html = `<!DOCTYPE html>
 
 <link rel="stylesheet" href="assets/css/grano.css">
 <link rel="stylesheet" href="assets/css/banner.css">
-<link rel="stylesheet" href="assets/css/estilo.css">
 <link rel="stylesheet" href="assets/css/topbar.css">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/estilo.css">
 </head>
 <body>
 
