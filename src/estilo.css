@@ -59,3 +59,51 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .uri-footer::before { animation: none; }
 }
+
+/* ---------- 4. el grano en el resto del sitio ----------
+   Faltaba justo donde mas se ve la marca: adentro de los proyectos.
+   Son todas capas de background, no mascaras: no agregan ni una caja
+   ni una capa de composicion. */
+
+/* la portada de color de cada proyecto, que es la cabecera grande que
+   ves al abrir un caso */
+/* OJO con la sintaxis: background-image NO acepta posicion ni tamano
+   (eso es del atajo "background"). Van en sus propias propiedades, si no
+   el navegador descarta la regla entera sin avisar. */
+.viewer-cover {
+  background-image:
+    var(--e-grano-blanco),
+    linear-gradient(158deg,
+      color-mix(in oklab, var(--c1) 88%, var(--c2)) 0%,
+      var(--c1) 46%,
+      color-mix(in oklab, var(--c1) 72%, var(--c2)) 100%);
+  background-size: var(--e-grano-lado), cover;
+  background-repeat: repeat, no-repeat;
+}
+
+/* el fondo oscuro detras del contenido del proyecto */
+.viewer-panel__glass {
+  background-image: var(--e-grano-tenue);
+  background-size: var(--e-grano-lado);
+  background-repeat: repeat;
+}
+
+/* la barra de arriba y el pie: las dos pastillas de vidrio */
+.tdf-menu__background,
+.uri-footer__pill {
+  background-image: var(--e-grano-tenue);
+  background-size: var(--e-grano-lado);
+  background-repeat: repeat;
+}
+
+/* ---------- 5. rasterizado ----------
+   Respuesta corta a "no se pueden rasterizar ciertos elementos": si.
+
+   contain:paint le dice al navegador que nada de adentro va a dibujarse
+   fuera de la caja, asi que puede tratar el bloque como una unidad y no
+   recalcular su area cuando cambia algo de afuera. El bloque azul mide
+   2388px de alto: es la superficie mas grande de la pagina.
+
+   No lo pongo en las tarjetas de proyecto: contain:paint recorta lo que
+   se sale, y ahi los banderines cuelgan por arriba del borde a proposito. */
+.yo-page { contain: paint; }

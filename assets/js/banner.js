@@ -18,11 +18,17 @@
   var nubes = Array.prototype.slice.call(banner.querySelectorAll('.uri-banner__nube'));
   if (!logo) return;
 
-  /* cada nube se mueve un poco distinto según su tamaño: las grandes
-     se leen como cercanas y van más rápido que las chicas del fondo */
+  /* Cada nube se mueve distinto segun su tamano: las grandes se leen
+     como cercanas y van mas rapido que las chicas del fondo.
+
+     El factor sale de la PROPORCION de la nube contra el alto del
+     banner, no de su alto en pixeles. Con pixeles estaba mal: al
+     achicar las nubes el factor se desplomaba al minimo y el parallax
+     dejaba de notarse, que es exactamente lo que pasaba. */
   var capas = nubes.map(function (n, i) {
     var alto = parseFloat(getComputedStyle(n).height) || 40;
-    return { el: n, f: 0.10 + Math.min(alto / 260, 1) * 0.30 + (i % 3) * 0.015 };
+    var proporcion = Math.min(alto / Math.max(banner.offsetHeight, 1), 1);
+    return { el: n, f: 0.26 + proporcion * 0.62 + (i % 3) * 0.03 };
   });
 
   var enPantalla = true;
@@ -42,10 +48,10 @@
   function frame() {
     /* lerp: el valor persigue al scroll en vez de saltar con él.
        Da la sensación de peso, igual que las nubes del banner. */
-    actual += (objetivo - actual) * 0.085;
+    actual += (objetivo - actual) * 0.12;
     var d = actual;
 
-    if (cielo) cielo.style.transform = 'translate3d(0,' + (d * 0.18).toFixed(1) + 'px,0) scale(1.08)';
+    if (cielo) cielo.style.transform = 'translate3d(0,' + (d * 0.26).toFixed(1) + 'px,0) scale(1.08)';
     logo.style.transform = 'translate(-50%,-50%) translate3d(0,' + (d * 0.42).toFixed(1) + 'px,0)';
     logo.style.opacity = Math.max(0, 1 - Math.abs(d) / 520).toFixed(3);
 

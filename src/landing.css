@@ -464,12 +464,12 @@ body.is-viewer-lock {
   pointer-events: none;
 }
 
-.yo-cloud--1 { top: 2%; left: -10%; width: min(36vw, 560px); opacity: 0.38; }
+.yo-cloud--1 { top: 2%; left: -10%; width: min(36vw, 560px); opacity: 0.55; }
 .yo-cloud--2 { top: 9%; right: -7%; width: min(22vw, 330px); opacity: 0.82; }
-.yo-cloud--3 { top: 21%; left: 16%; width: min(18vw, 260px); opacity: 0.55; }
-.yo-cloud--4 { top: 33%; left: -5%; width: min(30vw, 470px); opacity: 0.34; }
+.yo-cloud--3 { top: 21%; left: 16%; width: min(18vw, 260px); opacity: 0.66; }
+.yo-cloud--4 { top: 33%; left: -5%; width: min(30vw, 470px); opacity: 0.5; }
 .yo-cloud--5 { top: 45%; right: 13%; width: min(16vw, 240px); opacity: 0.9; }
-.yo-cloud--6 { top: 58%; right: -10%; width: min(29vw, 440px); opacity: 0.42; }
+.yo-cloud--6 { top: 58%; right: -10%; width: min(29vw, 440px); opacity: 0.58; }
 .yo-cloud--7 { top: 71%; left: 7%; width: min(21vw, 320px); opacity: 0.64; }
 .yo-cloud--8 { top: 82%; right: 22%; width: min(15vw, 220px); opacity: 0.84; }
 

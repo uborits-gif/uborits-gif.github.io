@@ -682,57 +682,93 @@
   /* ════════════════════════════════════════════
      C. PARALLAX DEL BLOQUE YO (nubes + floats + fade)
      ════════════════════════════════════════════ */
-  var yoFloats = document.querySelectorAll('.yo-float');
-  var yoClouds = document.querySelectorAll('.yo-cloud');
-  var yoHero = document.querySelector('.yo-hero');
-  var yoCenter = document.querySelector('.yo-center');
+  var yoFloats = Array.prototype.slice.call(document.querySelectorAll(".yo-float"));
+  var yoClouds = Array.prototype.slice.call(document.querySelectorAll(".yo-cloud"));
+  var yoHero = document.querySelector(".yo-hero");
+  var yoCenter = document.querySelector(".yo-center");
+  var yoPage = document.querySelector(".yo-page");
 
   if ((yoFloats.length || yoClouds.length) && !reduceMotion) {
-    var yoRotations = [-7, 8, -10, 6, -5, 10];
-    Array.prototype.forEach.call(yoFloats, function (el, i) {
-      el.dataset.rotate = yoRotations[i] || 0;
+
+    /* Todo lo que no cambia se lee UNA vez.
+       Antes cada cuadro hacia getAttribute + parseFloat por elemento, y
+       sobre todo llamaba a getBoundingClientRect() DESPUES de escribir
+       los 14 transforms: eso obliga al navegador a rehacer el layout ahi
+       mismo, sincrono, en cada cuadro del scroll. Es el error clasico de
+       leer geometria despues de escribir estilos.
+       Ahora el cuadro solo ESCRIBE; lo que hay que leer esta cacheado y
+       se recalcula al cambiar el tamano de la ventana. */
+    var rotaciones = [-7, 8, -10, 6, -5, 10];
+
+    var floats = yoFloats.map(function (el, i) {
+      return {
+        el: el,
+        depth: parseFloat(el.getAttribute("data-depth")) || 0.5,
+        drift: parseFloat(el.getAttribute("data-drift")) || 0,
+        rot: rotaciones[i] || 0,
+        fase: i * 0.8
+      };
     });
 
-    var updateYoParallax = function () {
-      var scrollY = window.scrollY || window.pageYOffset;
+    var clouds = yoClouds.map(function (el, i) {
+      var v = parseFloat(el.getAttribute("data-speed")) || 0.1;
+      return { el: el, x: v * 1.2 * (i % 2 === 0 ? 1 : -1), y: v * 2.6 };
+    });
 
-      Array.prototype.forEach.call(yoFloats, function (el, index) {
-        var depth = parseFloat(el.getAttribute('data-depth')) || 0.5;
-        var drift = parseFloat(el.getAttribute('data-drift')) || 0;
-        var rotate = parseFloat(el.dataset.rotate || 0);
-        var y = scrollY * depth;
-        var x = Math.sin((scrollY * 0.0025) + index * 0.8) * drift;
-        el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + rotate + 'deg)';
-      });
+    var heroTop = 0, heroAlto = 1;
+    function medir() {
+      if (!yoHero) return;
+      var r = yoHero.getBoundingClientRect();
+      heroTop = r.top + (window.scrollY || 0);
+      heroAlto = Math.max(r.height * 0.72, 1);
+    }
+    medir();
+    window.addEventListener("resize", medir);
 
-      Array.prototype.forEach.call(yoClouds, function (cloud, index) {
-        var speed = parseFloat(cloud.getAttribute('data-speed')) || 0.1;
-        var direction = index % 2 === 0 ? 1 : -1;
-        var x = scrollY * speed * 1.2 * direction;
-        var y = scrollY * speed * 2.6;
-        cloud.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-      });
+    /* con el bloque fuera de pantalla no hay nada que mover */
+    var aLaVista = true;
+    if ("IntersectionObserver" in window && yoPage) {
+      new IntersectionObserver(function (e) {
+        aLaVista = e[0].isIntersecting;
+        if (aLaVista) pedir();
+      }, { rootMargin: "200px" }).observe(yoPage);
+    }
 
-      if (yoHero && yoCenter) {
-        var rect = yoHero.getBoundingClientRect();
-        var progress = Math.min(Math.max((-rect.top) / (rect.height * 0.72), 0), 1);
-        yoCenter.style.opacity = Math.max(1 - (progress * 1.15), 0);
-        yoCenter.style.transform = 'translate3d(0,' + (progress * 36) + 'px,0)';
+    function pintar() {
+      yoTicking = false;
+      if (!aLaVista) return;
+      var s = window.scrollY || window.pageYOffset;
+
+      for (var i = 0; i < floats.length; i++) {
+        var f = floats[i];
+        var x = Math.sin(s * 0.0025 + f.fase) * f.drift;
+        f.el.style.transform = "translate3d(" + x.toFixed(1) + "px," +
+          (s * f.depth).toFixed(1) + "px,0) rotate(" + f.rot + "deg)";
       }
-    };
 
-    updateYoParallax();
+      for (var k = 0; k < clouds.length; k++) {
+        var c = clouds[k];
+        c.el.style.transform = "translate3d(" + (s * c.x).toFixed(1) + "px," +
+          (s * c.y).toFixed(1) + "px,0)";
+      }
+
+      if (yoCenter) {
+        /* el progreso sale de valores cacheados: sin tocar el DOM para leer */
+        var p = Math.min(Math.max((s - heroTop) / heroAlto, 0), 1);
+        yoCenter.style.opacity = Math.max(1 - p * 1.15, 0).toFixed(3);
+        yoCenter.style.transform = "translate3d(0," + (p * 36).toFixed(1) + "px,0)";
+      }
+    }
 
     var yoTicking = false;
-    window.addEventListener('scroll', function () {
-      if (!yoTicking) {
-        window.requestAnimationFrame(function () {
-          updateYoParallax();
-          yoTicking = false;
-        });
-        yoTicking = true;
-      }
-    }, { passive: true });
+    function pedir() {
+      if (yoTicking) return;
+      yoTicking = true;
+      requestAnimationFrame(pintar);
+    }
+
+    pintar();
+    window.addEventListener("scroll", pedir, { passive: true });
   }
 
 })();

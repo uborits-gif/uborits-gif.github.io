@@ -44,3 +44,9 @@
   --e-azul-hondo: #3a62a8;
   --e-tinta: #22345c;
 }
+
+/* agregado despues: el grano tenue, para superficies oscuras o con foto
+   detras, donde el de los bloques de color seria demasiado */
+:root {
+  --e-grano-tenue: url('assets/img/grano/grano-tenue-blanco.webp');
+}
