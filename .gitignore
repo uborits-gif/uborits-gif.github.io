@@ -1,0 +1,8 @@
+# material original sin comprimir — NO se publica (pesa ~1 GB)
+_originales/
+# herramientas descargadas
+tools/bin/
+# sistema
+Thumbs.db
+.DS_Store
+desktop.ini

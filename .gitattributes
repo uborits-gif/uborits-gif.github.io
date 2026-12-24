@@ -1,0 +1,7 @@
+# normalizar finales de linea en texto, dejar binarios intactos
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.mp4 binary
+*.ico binary

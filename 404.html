@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>uri — redirigiendo…</title>
+<meta name="robots" content="noindex">
+<style>
+  html,body{height:100%;margin:0;background:#f4f2ee;color:#111;
+    font:500 15px/1.5 Inter,Helvetica,Arial,sans-serif;
+    display:flex;align-items:center;justify-content:center}
+  a{color:inherit}
+</style>
+<script>
+/* Las tarjetas del portfolio linkean a rutas tipo /clari por accesibilidad,
+   pero el visor navega por hash (#clari). Si alguien entra directo a una
+   ruta (link compartido viejo, abrir en pestaña nueva, JS deshabilitado),
+   GitHub Pages sirve este 404: lo mandamos a la home con el hash correcto. */
+(function () {
+  var slug = location.pathname.replace(/^.*\//, "").replace(/\.html$/, "");
+  var base = location.pathname.slice(0, location.pathname.lastIndexOf("/") + 1);
+  location.replace(base + (slug ? "#" + slug : ""));
+})();
+</script>
+</head>
+<body>
+  <p>Redirigiendo… si no pasa nada, <a href="/">volvé al inicio</a>.</p>
+</body>
+</html>
