@@ -289,6 +289,17 @@
     }
     activeIndex = i;
     panels[i].classList.add('is-active');
+
+    /* Solo los paneles cerca del activo pintan su lava. La lava es la
+       capa de manchas de color del encabezado, y aunque ya esta
+       rebajada sigue siendo lo mas caro de dibujar del panel.
+       De los diez paneles nunca se ven mas de tres a la vez, asi que
+       pintar las diez al abrir era tirar siete a la basura.
+       Uso un margen de dos para que la de al lado ya este lista antes
+       de asomar al deslizar. */
+    for (var p = 0; p < panels.length; p++) {
+      panels[p].classList.toggle("cerca", Math.abs(p - i) <= 2);
+    }
     /* deep link: la URL siempre refleja el proyecto activo (compartible).
        Sin acentos → links limpios: #mas-alla-de-lo-visible, #no-me-bano */
     if (viewerOpen) {

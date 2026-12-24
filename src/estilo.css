@@ -107,3 +107,25 @@ body {
    No lo pongo en las tarjetas de proyecto: contain:paint recorta lo que
    se sale, y ahi los banderines cuelgan por arriba del borde a proposito. */
 .yo-page { contain: paint; }
+
+/* ---------- 6. la lava solo cerca del panel activo ----------
+   Ver el comentario en site.js (setActivePanel). visibility:hidden y no
+   display:none a proposito: la caja sigue existiendo, asi no hay salto
+   de layout cuando aparece. */
+.viewer-cover__lava { visibility: hidden; }
+.viewer-panel.cerca .viewer-cover__lava { visibility: visible; }
+
+/* ---------- 7. el grano en los logos de los proyectos ----------
+   Los logos ya vienen forzados a blanco puro (brightness(0) invert(1)),
+   o sea que son siluetas planas. La mascara de grano les come un poco
+   del relleno y les deja el borde picado, que es el mismo gesto que
+   tienen las letras del banner. Con grano-80 quedaba mal: le abria
+   agujeros y se lo comia. La mascara propia es casi opaca y solo
+   rebaja el alfa donde hay punto, asi que el logo se lee entero.
+
+   Van con -webkit-mask ademas de mask porque Safari todavia lo pide. */
+.viewer-cover__logo-img,
+.viewer-cover__logo media-item {
+  -webkit-mask: var(--e-mascara-logo) 0 0 / 150px;
+  mask: var(--e-mascara-logo) 0 0 / 150px;
+}

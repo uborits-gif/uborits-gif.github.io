@@ -50,3 +50,6 @@
 :root {
   --e-grano-tenue: url('assets/img/grano/grano-tenue-blanco.webp');
 }
+
+/* mascara para los logos: casi opaca, solo pica la superficie */
+:root { --e-mascara-logo: url('assets/img/grano/mascara-logo.webp'); }

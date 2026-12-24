@@ -999,9 +999,30 @@ body.is-viewer-lock {
    y el borde se funde de verdad. */
 .viewer-cover__lava {
   position: absolute;
-  inset: -22%;
+  /* EL ARREGLO DE LOS 3 SEGUNDOS.
+
+     Esto era blur(72px) sobre una caja del tamano del panel, por diez
+     paneles: 5,3 megapixeles de desenfoque que el navegador tenia que
+     rasterizar entero antes de poder mostrar nada. Medido: 3163 ms
+     desde el clic hasta el primer pintado.
+
+     Las manchas no tienen detalle: son degradados blandos. Asi que las
+     dibujo a un cuarto de tamano, las desenfoco a un cuarto del radio y
+     las estiro por cuatro. Se ve igual -- agrandar algo que ya es una
+     mancha difusa no pierde nada -- pero el desenfoque trabaja sobre la
+     decimosexta parte de los pixeles.
+
+     Las medidas salen de la caja original: inset -22% es 144% de ancho
+     y de alto, y 144/4 = 36. El origen arriba a la izquierda hace que
+     al estirarse vuelva a cubrir exactamente lo mismo. */
+  top: -22%;
+  left: -22%;
+  width: 36%;
+  height: 36%;
+  transform: scale(4);
+  transform-origin: 0 0;
   z-index: 0;
-  filter: blur(72px) saturate(1.12);
+  filter: blur(18px) saturate(1.12);
   /* caída suave reutilizable (curva, no lineal) */
   --falloff: radial-gradient(closest-side,
       rgba(0,0,0,1) 0%,
