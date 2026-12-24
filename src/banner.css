@@ -43,8 +43,11 @@
    Medidas en cqw (% del ANCHO) mantienen la proporcion del dibujo pase lo
    que pase con el alto, y el alto extra queda como lo que tiene que ser:
    mas cielo. Los valores son los originales x 291/2412. */
-/* el elemento lleva el parallax y el ::before la deriva lateral,
-   así las dos animaciones no se pisan el transform */
+/* El elemento lleva el parallax y el ::before la deriva lateral, así las
+   dos animaciones no se pisan el transform.
+   La imagen va en --img y no en background-image del padre: si la pone el
+   padre, la pinta DOS veces (el padre a tamaño natural y repetida, el
+   ::before estirada), y la copia del padre asoma con el borde recto. */
 .uri-banner__nube {
   position: absolute;
   left: var(--x);
@@ -60,7 +63,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-image: inherit;
+  background-image: var(--img);
   background-size: 100% 100%;
   background-repeat: no-repeat;
   animation: uri-deriva var(--t) ease-in-out var(--r) infinite alternate;
@@ -71,15 +74,15 @@
   to   { transform: translateX(calc(var(--d) * var(--escala-nube, 1cqw))); }
 }
 
-.uri-banner__nube--1 { --x: 5.65%;  --y: -3.56%; --h: 3.876; --ar: 2.3155; --d: 0.72;  --t: 17s; --r: -3.7s;  background-image: url('assets/img/banner/nube-1.webp'); }
-.uri-banner__nube--2 { --x: 13.72%; --y: 56.88%; --h: 4.436; --ar: 2.6168; --d: 1.21; --t: 23s; --r: -7.4s;  background-image: url('assets/img/banner/nube-2.webp'); }
-.uri-banner__nube--3 { --x: 27.25%; --y: 14.22%; --h: 1.948; --ar: 2.2979; --d: 0.60;  --t: 15s; --r: -11.1s; background-image: url('assets/img/banner/nube-3.webp'); }
-.uri-banner__nube--4 { --x: 31.42%; --y: 77.88%; --h: 4.768; --ar: 3.4174; --d: 0.97;  --t: 20s; --r: -1.8s;  background-image: url('assets/img/banner/nube-4.webp'); }
-.uri-banner__nube--5 { --x: 67.63%; --y: 69.50%; --h: 4.436; --ar: 3.4019; --d: 1.09;  --t: 24s; --r: -5.5s;  background-image: url('assets/img/banner/nube-5.webp'); }
-.uri-banner__nube--6 { --x: 64.65%; --y: 9.02%;  --h: 2.093; --ar: 2.6535; --d: 0.60;  --t: 16s; --r: -9.2s;  background-image: url('assets/img/banner/nube-6.webp'); }
-.uri-banner__nube--7 { --x: 81.38%; --y: 39.05%; --h: 6.344; --ar: 2.6176; --d: 1.33; --t: 27s; --r: -12.9s; background-image: url('assets/img/banner/nube-7.webp'); }
-.uri-banner__nube--8 { --x: 93.05%; --y: 10.54%; --h: 2.467; --ar: 3.4286; --d: 0.72;  --t: 19s; --r: -3.6s;  background-image: url('assets/img/banner/nube-8.webp'); }
-.uri-banner__nube--9 { --x: 98.18%; --y: 78.44%; --h: 3.917; --ar: 2.2910; --d: 1.09;  --t: 22s; --r: -7.3s;  background-image: url('assets/img/banner/nube-9.webp'); }
+.uri-banner__nube--1 { --x: 5.65%;  --y: -3.56%; --h: 3.876; --ar: 2.3155; --d: 0.72;  --t: 17s; --r: -3.7s;  --img: url('assets/img/banner/nube-1.webp'); }
+.uri-banner__nube--2 { --x: 13.72%; --y: 56.88%; --h: 4.436; --ar: 2.6168; --d: 1.21; --t: 23s; --r: -7.4s;  --img: url('assets/img/banner/nube-2.webp'); }
+.uri-banner__nube--3 { --x: 27.25%; --y: 14.22%; --h: 1.948; --ar: 2.2979; --d: 0.60;  --t: 15s; --r: -11.1s; --img: url('assets/img/banner/nube-3.webp'); }
+.uri-banner__nube--4 { --x: 31.42%; --y: 77.88%; --h: 4.768; --ar: 3.4174; --d: 0.97;  --t: 20s; --r: -1.8s;  --img: url('assets/img/banner/nube-4.webp'); }
+.uri-banner__nube--5 { --x: 67.63%; --y: 69.50%; --h: 4.436; --ar: 3.4019; --d: 1.09;  --t: 24s; --r: -5.5s;  --img: url('assets/img/banner/nube-5.webp'); }
+.uri-banner__nube--6 { --x: 64.65%; --y: 9.02%;  --h: 2.093; --ar: 2.6535; --d: 0.60;  --t: 16s; --r: -9.2s;  --img: url('assets/img/banner/nube-6.webp'); }
+.uri-banner__nube--7 { --x: 81.38%; --y: 39.05%; --h: 6.344; --ar: 2.6176; --d: 1.33; --t: 27s; --r: -12.9s; --img: url('assets/img/banner/nube-7.webp'); }
+.uri-banner__nube--8 { --x: 93.05%; --y: 10.54%; --h: 2.467; --ar: 3.4286; --d: 0.72;  --t: 19s; --r: -3.6s;  --img: url('assets/img/banner/nube-8.webp'); }
+.uri-banner__nube--9 { --x: 98.18%; --y: 78.44%; --h: 3.917; --ar: 2.2910; --d: 1.09;  --t: 22s; --r: -7.3s;  --img: url('assets/img/banner/nube-9.webp'); }
 
 /* ---------- logo ---------- */
 .uri-banner__logo {
